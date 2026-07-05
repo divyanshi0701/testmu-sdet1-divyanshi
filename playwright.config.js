@@ -1,8 +1,8 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
-const dotenv = require('dotenv');
+const { loadProjectEnv } = require('./config/loadEnv');
 
-dotenv.config({ path: '.env.test', override: true, quiet: true });
+loadProjectEnv();
 
 const isCI = !!process.env.CI;
 
@@ -52,6 +52,14 @@ module.exports = defineConfig({
     {
       name: 'api',
       testMatch: '**/api/**/*.spec.js',
+      use: {
+        baseURL: process.env.API_BASE_URL || 'https://reqres.in',
+      },
+    },
+    {
+      name: 'llm-sample',
+      testMatch: '**/llm/**/*.spec.js',
+      retries: 0,
       use: {
         baseURL: process.env.API_BASE_URL || 'https://reqres.in',
       },

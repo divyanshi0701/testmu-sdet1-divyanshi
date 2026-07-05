@@ -11,6 +11,7 @@
     "test:ui": "playwright test --project=ui-chromium --workers=2",
     "test:ui:all": "playwright test --project=ui-chromium --project=ui-firefox --project=ui-mobile-chrome --workers=2",
     "test:api": "playwright test --project=api",
+    "test:llm-sample": "set RUN_LLM_SAMPLE=true&& playwright test --project=llm-sample",
     "test:headed": "playwright test --headed",
     "test:report": "playwright show-report",
     "lint": "eslint .",
