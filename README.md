@@ -16,14 +16,10 @@ This project contains UI and API automated tests built with Playwright JavaScrip
 ## Setup
 
 Install dependencies:
-
-powershell
 npm install
 
 
 Install Playwright browsers if needed:
-
-powershell
 npx playwright install
 
 
